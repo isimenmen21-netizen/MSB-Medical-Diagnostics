@@ -33,7 +33,9 @@ assets/
               services/  one photo per listed test (800x500)
 tools/
   serve.ps1          local preview server (Windows PowerShell)
-  build-pages.ps1    rebuilds interior pages from index.html + fragments
+  build-pages.ps1    rebuilds interior pages from index.html + fragments,
+                     and regenerates JSON-LD, sitemap.xml and robots.txt
+                     from assets/js/config.js and the FAQ markup
   make-og-image.ps1  regenerates the 1200x630 social sharing image
   make-icons.ps1     regenerates the PNG app icons
   fragments/         page bodies used by build-pages.ps1
@@ -85,20 +87,20 @@ Python (`python -m http.server 8080`), PHP (`php -S localhost:8080`), Node (`npx
 
 ## 3. Before publishing: replace the domain
 
-The placeholder domain `https://msbmedicaldiagnostics.com` is used for canonical URLs, Open Graph tags and the sitemap. Replace it everywhere:
+The placeholder domain `https://msbmedicaldiagnostics.com` is used for canonical URLs, Open Graph/Twitter tags, JSON-LD, `sitemap.xml` and `robots.txt`. All of it is generated from one value:
 
-1. Search all `.html` files for `https://msbmedicaldiagnostics.com` and replace it with the live domain.
-2. Update `assets/js/config.js` → `site.url`.
-3. Update `sitemap.xml` (all `<loc>` entries) and `robots.txt` (the `Sitemap:` line).
-4. If the site is served from a subfolder rather than a domain root, make the canonical/OG paths match that subfolder.
-
-The interior pages are generated from `index.html` plus `tools/fragments/*.html`. If you edit the domain in `index.html` only, run the builder to propagate the shared `<head>`:
+1. Open `assets/js/config.js` and set `site.url` to the live domain (no trailing slash).
+2. Run the builder from the project folder:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools\build-pages.ps1
 ```
 
-Editing the generated `.html` files directly is also fine — just remember the shared header/footer/head is duplicated on each page by design (so the site works with JavaScript disabled and remains crawlable).
+The builder rewrites the canonical, Open Graph, Twitter and structured-data URLs on every page, regenerates `sitemap.xml` and `robots.txt` from `site.url`, and rebuilds the interior pages from `index.html` plus `tools/fragments/*.html`. `site.webmanifest` uses relative paths and needs no change.
+
+If the site is served from a subfolder rather than a domain root (for example `https://example.com/msb/`), add that subfolder to the canonical/OG paths and sitemap entries manually after building. A custom domain at the root needs no extra change.
+
+Editing the generated `.html` files directly is fine for content tweaks, but the builder overwrites `about.html`, `services.html`, `home-collection.html`, `contact.html`, `privacy.html`, `terms.html` and `404.html` (and the shared `<head>` of all pages) the next time it runs. Make lasting changes in `index.html`, `tools/fragments/*.html` or `tools/build-pages.ps1` (titles/descriptions live in its `$pages` table), then rebuild. The shared header/footer/head is duplicated on each page by design, so the site works with JavaScript disabled and remains crawlable.
 
 ---
 
@@ -122,6 +124,13 @@ The site is fully static, so any static host works.
 - Test one WhatsApp link on a real phone.
 - Replace the `404.html` handling in your host settings if it does not serve it automatically (Netlify does; on cPanel add an `ErrorDocument 404 /404.html` rule).
 
+**Google visibility after launch (outside the code):**
+
+- Verify the live domain in Google Search Console (DNS or HTML-file verification), then submit `https://<live-domain>/sitemap.xml` and request indexing for the homepage.
+- Create or claim a Google Business Profile for MSB Medical Diagnostics using the same name, address, phone number and opening hours as `config.js`. Only claim profiles the laboratory owns.
+- Validate the deployed pages with Google's Rich Results Test and the Schema Markup Validator.
+- The site claims no ratings, prices, accreditations or social profiles. Do not add those to structured data unless the laboratory confirms them and they are visible on the page.
+
 ---
 
 ## 5. Update business information
@@ -141,10 +150,11 @@ Almost everything lives in **`assets/js/config.js`**:
 
 JavaScript replaces any element marked `data-phone`, `data-tel`, `data-address` or `data-address-short` with the values from `config.js`. This keeps the live page consistent. However, each page also contains **plain HTML fallbacks** (so links work without JavaScript), and search engines read those. When the phone number or address changes, update:
 
-- `assets/js/config.js` (`contact.*`)
-- every `.html` file — search for `+2347056812499`, `+234 705 681 2499`, `Seed Mall Plaza`, `Radio Estate` and `Ozuoba`
-- the JSON-LD block in `index.html`
-- `site.webmanifest` (description), `sitemap.xml` (if the domain changes) and `tools/make-og-image.ps1` (address/phone printed on the social image)
+- `assets/js/config.js` (`contact.*`, `hours` and the `showPaymentSection` flag)
+- every visible `.html` file or fragment - search for `+2347056812499`, `+234 705 681 2499`, `Seed Mall Plaza`, `Radio Estate` and `Ozuoba`
+- the page titles/descriptions in `tools/build-pages.ps1` if they mention the address or phone
+- run `tools/build-pages.ps1` so the JSON-LD (name, tagline, NAP, hours, test list), `sitemap.xml` and `robots.txt` pick up the change
+- `site.webmanifest` (description) and `tools/make-og-image.ps1` (address/phone printed on the social image)
 
 ### Opening hours
 
@@ -273,7 +283,8 @@ The privacy policy and terms are plain-language templates and carry a visible **
 
 ## 10. Pre-launch check
 
-- [ ] Domain replaced in every page, `config.js`, `sitemap.xml`, `robots.txt`.
+- [ ] Domain set once in `config.js` (`site.url`), builder run, and canonical/OG/JSON-LD/sitemap/robots all show the live domain.
+- [ ] Structured data validates and is regenerated after any edit to services, hours, NAP or FAQs.
 - [ ] Phone number tested on a mobile phone (call and WhatsApp, including the pre-filled messages).
 - [ ] Home collection and test-enquiry WhatsApp messages read correctly.
 - [ ] All seven pages open from the navigation, footer and sitemap.
@@ -295,7 +306,7 @@ The privacy policy and terms are plain-language templates and carry a visible **
 - **Browsers:** current Chrome, Edge, Firefox and Safari. Uses CSS custom properties, `IntersectionObserver`, `Intl.DateTimeFormat` and `URLSearchParams`. If `IntersectionObserver` is missing, all content is shown immediately.
 - **JavaScript disabled:** navigation, content, phone and WhatsApp links still work. The test catalogue shows a `<noscript>` note listing every test instead of the interactive grid.
 - **Print:** a print stylesheet hides navigation, the floating button and the toast.
-- **SEO:** unique titles/descriptions, canonical URLs, Open Graph/Twitter tags, semantic landmarks, descriptive alt text, `sitemap.xml`, `robots.txt`, and JSON-LD limited to verified business details.
+- **SEO:** unique titles/descriptions, canonical URLs, `robots` meta (`index, follow, max-image-preview:large`; `noindex` on `404.html`), Open Graph/Twitter cards with a 1200x630 image, semantic landmarks and heading order, descriptive alt text, lazy-loaded below-the-fold images, a preload for the homepage hero image, `sitemap.xml`, `robots.txt`, and JSON-LD: `MedicalBusiness`/`DiagnosticLab` (name, address, phone, hours, payment methods and the test list, all read from `config.js`), `WebSite` search action (the catalogue reads `?q=` on load), per-page `WebPage` types with `BreadcrumbList`, `FAQPage` for the homepage and home-collection FAQs, and `ItemList` for the full test catalogue. Structured data only states facts visible on the page and is regenerated by `tools/build-pages.ps1`.
 - **Analytics:** none. If you add any later, update the privacy policy first.
 
 The site is supplied for MSB Medical Diagnostics. Fonts are loaded from Google Fonts under their own licences; the CSS, JavaScript and SVG artwork were created for this project. The photographs in `assets/img/photos/` are free-to-use stock photos from Pexels (used under the Pexels licence); if the laboratory later supplies its own verified photographs, replace them as described in section 7.
