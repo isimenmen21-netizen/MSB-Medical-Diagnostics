@@ -1,0 +1,140 @@
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a><span aria-hidden="true">/</span><span>Our tests</span>
+        </nav>
+        <div class="page-hero__grid">
+          <div>
+            <p class="eyebrow">Test catalogue</p>
+            <h1 id="page-title">Laboratory tests, clearly explained.</h1>
+            <p class="lede">Nine tests are currently listed. Search by name, or filter by the type of test, then use the WhatsApp enquiry button below the list to ask the laboratory directly.</p>
+          </div>
+          <div class="page-hero__aside">
+            <a class="btn btn--primary" href="https://wa.me/2347056812499" data-wa="appointment" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"></use></svg>
+              Book an appointment
+            </a>
+            <p class="inline-check"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check-circle"></use></svg> No forms, no account needed</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight" aria-labelledby="catalogue-title">
+      <div class="container">
+        <h2 class="sr-only" id="catalogue-title">Search the test catalogue</h2>
+
+        <div class="catalog__bar" role="search">
+          <div class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"></use></svg>
+            <label class="sr-only" for="serviceSearch">Search tests by name</label>
+            <input id="serviceSearch" type="search" name="q" placeholder="Search tests, e.g. liver, PSA, malaria" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="filters" data-filters role="group" aria-label="Filter tests by category"></div>
+        </div>
+
+        <div class="catalog__meta">
+          <p data-service-count aria-live="polite">Showing all listed tests</p>
+          <button class="catalog__reset" type="button" data-reset hidden>Clear search &amp; filters</button>
+        </div>
+
+        <div class="service-grid" id="serviceGrid"></div>
+
+        <div class="catalogue-empty" data-empty>
+          <span class="icon-tile icon-tile--teal" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-search"></use></svg></span>
+          <h3>No tests match that search.</h3>
+          <p>Try a shorter word, a different spelling, or clear the filters. You can also ask the laboratory directly about a test that is not listed.</p>
+          <a class="btn btn--primary btn--sm" href="https://wa.me/2347056812499" data-wa="general" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"></use></svg>
+            Ask about a test
+          </a>
+        </div>
+
+        <noscript>
+          <div class="info-note mt-2">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"></use></svg>
+            <p>Search and filters need JavaScript. The listed tests are: Full Blood Count (FBC), Hormonal Profile, Liver Function Test (LFT), Kidney Function Test (KFT), HIV Screening, HIV Confirmation, PSA – Quantitative, PSA – Qualitative and Malaria Test. <a href="https://wa.me/2347056812499">Message us on WhatsApp</a> to enquire about any of them.</p>
+          </div>
+        </noscript>
+
+        <div class="info-note mt-2 reveal">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"></use></svg>
+          <p><strong>About this list.</strong> The catalogue may not be exhaustive, and tests are grouped only to make browsing easier. Prices, preparation requirements and turnaround times are not published here — the laboratory confirms them with you directly before your visit.</p>
+        </div>
+
+        <div class="catalogue-cta reveal">
+          <div class="catalogue-cta__body">
+            <span class="icon-tile icon-tile--teal" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-wa"></use></svg></span>
+            <div>
+              <p class="eyebrow">Ask the laboratory</p>
+              <h3>Have a question about a test?</h3>
+              <p class="catalogue-cta__text">Send the laboratory a WhatsApp message to ask about a test, confirm whether it is available, and check the cost and booking arrangements before your visit — including tests not listed here.</p>
+            </div>
+          </div>
+          <div class="catalogue-cta__actions">
+            <a class="btn btn--primary btn--lg" href="https://wa.me/2347056812499" data-wa="tests" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"></use></svg>
+              Enquire on WhatsApp
+            </a>
+            <span class="catalogue-cta__note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check-circle"></use></svg> No form or account needed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--ice" aria-labelledby="arrange-title">
+      <div class="container">
+        <div class="sec-head sec-head--center reveal">
+          <p class="eyebrow">Arranging your test</p>
+          <h2 id="arrange-title">Three steps, one conversation.</h2>
+          <p class="lede">Everything is confirmed with the laboratory in the same WhatsApp thread — including whether the test is available and what it costs.</p>
+        </div>
+        <div class="steps" data-stagger>
+          <article class="step reveal">
+            <span class="step__num" aria-hidden="true">01</span>
+            <h3>Pick your test</h3>
+            <p>Use the search above or browse the list. Note the name of the test you need so you can mention it when you message the laboratory.</p>
+          </article>
+          <article class="step reveal">
+            <span class="step__num" aria-hidden="true">02</span>
+            <h3>Send the enquiry</h3>
+            <p>Use the “Enquire on WhatsApp” button below the test list. A pre-written message opens in WhatsApp and contains no medical details about you.</p>
+          </article>
+          <article class="step reveal">
+            <span class="step__num" aria-hidden="true">03</span>
+            <h3>Confirm with the lab</h3>
+            <p>The laboratory confirms availability, cost, payment and appointment details with you before you attend.</p>
+          </article>
+        </div>
+        <div class="btn-row btn-row--center mt-2">
+          <a class="btn btn--outline" href="home-collection.html">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"></use></svg>
+            Ask about home collection
+          </a>
+          <a class="text-link" href="index.html#hours">See opening hours</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="services-cta">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div>
+            <p class="eyebrow eyebrow--light">Need a hand?</p>
+            <h2 id="services-cta">Not sure which test you need?</h2>
+            <p>Send the laboratory a message describing what you would like to check. The team will help you identify the right test — no medical history required on this website.</p>
+          </div>
+          <div class="cta-band__actions">
+            <a class="btn btn--light" href="https://wa.me/2347056812499" data-wa="general" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"></use></svg>
+              Ask on WhatsApp
+            </a>
+            <a class="btn btn--outline-light" href="contact.html">Contact the laboratory</a>
+            <a class="cta-band__phone" href="tel:+2347056812499" data-tel>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"></use></svg>
+              Or call <span data-phone>+234 705 681 2499</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>

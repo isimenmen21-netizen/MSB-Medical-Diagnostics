@@ -1,0 +1,12 @@
+# OpenChamber session data and screenshots (not part of the website)
+.openchamber/
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Only present if tooling is added later
+node_modules/

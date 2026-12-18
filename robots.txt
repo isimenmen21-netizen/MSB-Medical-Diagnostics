@@ -1,0 +1,10 @@
+# MSB Medical Diagnostics - robots.txt
+# Replace the placeholder domain in the Sitemap line before publishing.
+
+User-agent: *
+Allow: /
+
+# Error page has no standalone value in search results.
+Disallow: /404.html
+
+Sitemap: https://msbmedicaldiagnostics.com/sitemap.xml
